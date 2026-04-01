@@ -1,0 +1,26 @@
+{
+  "playbooks": [
+    {
+      "hosts": [
+        "wikipedia.org"
+      ],
+      "file": "playbooks/wikipedia.json"
+    },
+    {
+      "hosts": [
+        "amazon.com",
+        "amazon.de",
+        "amazon.co.uk"
+      ],
+      "file": "playbooks/amazon.json"
+    },
+    {
+      "hosts": [
+        "ebay.com",
+        "ebay.de",
+        "ebay.co.uk"
+      ],
+      "file": "playbooks/ebay.json"
+    }
+  ]
+}

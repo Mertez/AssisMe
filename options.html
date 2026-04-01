@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssisMe Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="settings-shell">
+      <section class="settings-card">
+        <p class="eyebrow">AssisMe</p>
+        <h1>Settings</h1>
+        <p class="intro">
+          This extension runs only in Chrome and talks directly to OpenAI using your own API key.
+          Your key is stored locally in Chrome storage on this browser.
+        </p>
+
+        <form id="settings-form" class="settings-form">
+          <label>
+            <span>OpenAI API key</span>
+            <input id="api-key" type="password" placeholder="sk-...">
+          </label>
+
+          <label>
+            <span>Default model</span>
+            <select id="model">
+              <option value="gpt-5.4-mini">gpt-5.4-mini</option>
+              <option value="gpt-5.4">gpt-5.4</option>
+              <option value="gpt-5.4-nano">gpt-5.4-nano</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Default response language</span>
+            <select id="target-language">
+              <option value="English">English</option>
+              <option value="Persian">Persian</option>
+            </select>
+          </label>
+
+          <label class="checkbox-row">
+            <input id="auto-screenshot" type="checkbox">
+            <span>Use screenshot analysis by default for guidance requests</span>
+          </label>
+
+          <div class="button-row">
+            <button type="submit">Save Settings</button>
+            <button id="clear-key" class="secondary-button" type="button">Clear Key</button>
+          </div>
+        </form>
+
+        <p id="save-status" class="status-text"></p>
+
+        <section class="note-card">
+          <h2>Starter playbooks</h2>
+          <p>
+            This MVP includes local playbooks for a few common websites. Unknown websites still work,
+            but the assistant relies only on the visible page plus optional screenshot analysis.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AssisMe</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">AssisMe, An AIQMS Product</p>
+          <h2>Website Copilot</h2>
+          <p class="hero-copy">Understand the current page, translate it, and get practical next-step guidance.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="refresh-site" class="ghost-button" type="button">Refresh Site</button>
+          <button id="open-settings" class="ghost-button" type="button">Settings</button>
+        </div>
+      </header>
+
+      <section class="status-card">
+        <div>
+          <p class="label">Current site</p>
+          <h2 id="site-title">Checking current tab...</h2>
+          <p id="site-url" class="muted"></p>
+        </div>
+        <div class="badges">
+          <span id="site-mode-badge" class="badge">Unknown</span>
+          <span id="model-badge" class="badge subtle">Model</span>
+        </div>
+      </section>
+
+      <section id="setup-banner" class="setup-banner hidden">
+        <p>Add your OpenAI API key in Settings before you start.</p>
+        <button id="setup-settings" type="button">Open Settings</button>
+      </section>
+
+      <section class="controls-card">
+        <label class="label" for="user-request">What do you want help with?</label>
+        <textarea id="user-request" rows="4" placeholder="Example: Help me create an account here, or explain what this page means."></textarea>
+
+        <div class="control-grid">
+          <label>
+            <span class="label">Response language</span>
+            <select id="target-language">
+              <option value="English">English</option>
+              <option value="Persian">Persian</option>
+            </select>
+          </label>
+          <label class="checkbox-row">
+            <input id="include-screenshot" type="checkbox">
+            <span>Include screenshot analysis</span>
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="guide-button" type="button">Guide Me</button>
+          <button id="chat-button" class="secondary-button" type="button">Ask Question</button>
+          <button id="translate-button" class="secondary-button" type="button">Translate Page</button>
+        </div>
+      </section>
+
+      <section class="messages-panel">
+        <div class="panel-header">
+          <h2>Conversation</h2>
+          <p id="activity-text" class="muted">Ready.</p>
+        </div>
+        <div id="messages" class="messages"></div>
+      </section>
+    </div>
+
+    <template id="message-template">
+      <article class="message-card">
+        <div class="message-meta">
+          <span class="message-role"></span>
+          <span class="message-mode"></span>
+        </div>
+        <div class="message-body"></div>
+      </article>
+    </template>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "Amazon",
+  "tasks": [
+    "Search for products",
+    "Compare listings",
+    "Add items to cart",
+    "Review delivery and checkout details"
+  ],
+  "page_patterns": [
+    "Product pages usually include the title, price, ratings, shipping details, and purchase actions.",
+    "Search pages often show filters in a sidebar and sorting controls near the top.",
+    "Cart and checkout pages often emphasize delivery address, payment, and final confirmation."
+  ],
+  "tips": [
+    "Match the user's goal to visible shopping actions such as Add to Cart, Buy Now, filters, or language selectors.",
+    "If pricing or shipping is unclear, tell the user to verify the visible numbers directly on the page.",
+    "Be careful with sponsored results and repeated listing cards on search pages."
+  ],
+  "warnings": [
+    "Never invent shipping prices, taxes, or delivery dates.",
+    "Do not suggest confirming a purchase unless the relevant checkout action is visible."
+  ]
+}

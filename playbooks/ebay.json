@@ -1,0 +1,23 @@
+{
+  "name": "eBay",
+  "tasks": [
+    "Search for listings",
+    "Inspect seller and shipping details",
+    "Bid or buy an item",
+    "Understand listing conditions and policies"
+  ],
+  "page_patterns": [
+    "Listing pages usually show item title, price or bid status, seller rating, shipping details, and buying actions.",
+    "Search pages often include category filters, item condition, price range, and sorting options.",
+    "Saved items, offers, and seller information may appear in side modules."
+  ],
+  "tips": [
+    "Help the user distinguish Buy It Now, bid, and offer flows based on visible controls.",
+    "Ground explanations in seller reputation, shipping, and return information when visible.",
+    "If the page is crowded, focus first on the main listing panel."
+  ],
+  "warnings": [
+    "Never claim an item is trustworthy or authentic without visible evidence.",
+    "Do not assume bidding deadlines or shipping details unless shown on the page."
+  ]
+}

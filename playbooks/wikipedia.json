@@ -1,0 +1,22 @@
+{
+  "name": "Wikipedia",
+  "tasks": [
+    "Find information on the current topic",
+    "Switch article language",
+    "Open a cited reference or related article"
+  ],
+  "page_patterns": [
+    "Article pages usually have a large page title, section headings, and a table of contents.",
+    "Language switching often appears in a sidebar or under a language/tool menu.",
+    "References and citations often appear near the bottom of the article."
+  ],
+  "tips": [
+    "Explain article structure before giving navigation hints.",
+    "If the user wants translation, mention that Wikipedia may already provide other language editions.",
+    "Prefer visible headings, the contents list, and cited links when grounding instructions."
+  ],
+  "warnings": [
+    "Do not assume the same language menu placement across desktop and mobile layouts.",
+    "Do not claim an article exists in the user's language unless visible on the page."
+  ]
+}
