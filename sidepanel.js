@@ -184,7 +184,8 @@ function addAssistantMessage(result) {
   renderMessage({
     role: "AssisMe",
     mode: `${modeLabel(result.mode)} | ${confidenceLabel(data.confidence)}`,
-    body
+    body,
+    rtl: isRtlLanguage(result.targetLanguage)
   });
 }
 
@@ -204,11 +205,22 @@ function addErrorMessage(text) {
   });
 }
 
-function renderMessage({ role, mode, body }) {
+function renderMessage({ role, mode, body, rtl = false }) {
   const fragment = elements.messageTemplate.content.cloneNode(true);
+  const card = fragment.querySelector(".message-card");
+  const meta = fragment.querySelector(".message-meta");
+  const bodyContainer = fragment.querySelector(".message-body");
+
   fragment.querySelector(".message-role").textContent = role;
   fragment.querySelector(".message-mode").textContent = mode;
-  fragment.querySelector(".message-body").innerHTML = body;
+  bodyContainer.innerHTML = body;
+
+  if (rtl) {
+    card.classList.add("rtl");
+    meta.dir = "rtl";
+    bodyContainer.dir = "rtl";
+  }
+
   elements.messages.prepend(fragment);
 }
 
@@ -373,6 +385,10 @@ function sanitizeNode(root, allowedTags) {
 
 function normalizeLanguageOption(value) {
   return value === "Persian" ? "Persian" : "English";
+}
+
+function isRtlLanguage(value) {
+  return value === "Persian";
 }
 
 async function sendMessage(message) {

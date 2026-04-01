@@ -226,6 +226,11 @@ button:disabled {
   background: var(--panel-strong);
 }
 
+.message-card.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
 .message-meta {
   display: flex;
   justify-content: space-between;
@@ -236,6 +241,10 @@ button:disabled {
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+.message-card.rtl .message-meta {
+  flex-direction: row-reverse;
 }
 
 .message-section + .message-section {
